@@ -522,6 +522,22 @@ export default class JingleConnectionPlugin extends ConnectionPlugin {
     }
 
     /**
+     * Returns the ICE servers obtained from the TURN credentials received over
+     * XMPP (XEP-0215 extdisco). These are only populated after the credentials
+     * have arrived, which happens shortly after the connection is established.
+     *
+     * @returns {{jvb: Array<Object>, p2p: Array<Object>}} The JVB (TURN/TCP
+     * only by default) and P2P (full) ICE server lists. Each list is empty
+     * until credentials have been received.
+     */
+    getIceServers() {
+        return {
+            jvb: this.jvbIceConfig?.iceServers ?? [],
+            p2p: this.p2pIceConfig?.iceServers ?? []
+        };
+    }
+
+    /**
      * Returns the data saved in 'updateLog' in a format to be logged.
      * @returns {Record<string, unknown>} An object containing the data to be logged.
      */
