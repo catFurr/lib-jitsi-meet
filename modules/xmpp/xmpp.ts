@@ -13,6 +13,7 @@ import { RTCStatsEvents } from '../RTCStats/RTCStatsEvents';
 import browser from '../browser';
 import { E2EEncryption } from '../e2ee/E2EEncryption';
 import FeatureFlags from '../flags/FeatureFlags';
+import type { IIceServer } from '../statistics/PreCallTest';
 import Statistics from '../statistics/statistics';
 import Listenable from '../util/Listenable';
 import RandomUtil from '../util/RandomUtil';
@@ -1232,6 +1233,18 @@ export default class XMPP extends Listenable {
      */
     public refreshIceServers(): Promise<boolean> {
         return this.connection.jingle.refreshIceServers();
+    }
+
+    /**
+     * Returns the ICE servers obtained from the TURN credentials received over
+     * XMPP (XEP-0215 extdisco). Empty lists until the credentials have arrived
+     * (shortly after the connection is established).
+     *
+     * @returns {{jvb: Array<IIceServer>, p2p: Array<IIceServer>}} The JVB and
+     * P2P ICE server lists.
+     */
+    public getIceServers(): { jvb: Array<IIceServer>; p2p: Array<IIceServer>; } {
+        return this.connection.jingle?.getIceServers() ?? { jvb: [], p2p: [] };
     }
 
     /**

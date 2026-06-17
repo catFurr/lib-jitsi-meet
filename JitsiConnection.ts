@@ -4,6 +4,7 @@ import JitsiConference from './JitsiConference';
 import { JitsiConnectionEvents } from './JitsiConnectionEvents';
 import RTCStats from './modules/RTCStats/RTCStats';
 import FeatureFlags from './modules/flags/FeatureFlags';
+import type { IIceServer } from './modules/statistics/PreCallTest';
 import Statistics from './modules/statistics/statistics';
 import XMPP from './modules/xmpp/xmpp';
 import {
@@ -224,6 +225,19 @@ export default class JitsiConnection {
      */
     removeFeature(feature: string, submit: boolean = false): void {
         this.xmpp.caps.removeFeature(feature, submit, true);
+    }
+
+    /**
+     * Returns the ICE servers obtained from the TURN credentials received over
+     * XMPP (XEP-0215 extdisco). Empty lists until the credentials have arrived
+     * (shortly after the connection is established). Useful for running a
+     * post-connection media connectivity test without a separate endpoint.
+     *
+     * @returns {{jvb: Array<IIceServer>, p2p: Array<IIceServer>}} The JVB and
+     * P2P ICE server lists.
+     */
+    getIceServers(): { jvb: Array<IIceServer>; p2p: Array<IIceServer>; } {
+        return this.xmpp.getIceServers();
     }
 
     /**
